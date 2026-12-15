@@ -43,3 +43,7 @@ uv run grading/grade.py --task <task_id> --patch <run_dir>/patch.diff --out <run
 ```
 
 Arm names are the keys of `harness/arms.json`. Costs in the tables come from Bedrock's list prices in `harness/pricing.json`, applied to the tokens each run reported.
+
+## License
+
+Apache-2.0; see [LICENSE](LICENSE). Medplum, which the sandbox builds and the bug reports describe, is also Apache-2.0.
