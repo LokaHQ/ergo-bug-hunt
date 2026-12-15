@@ -1,0 +1,45 @@
+{
+  "haiku-5-5": {
+    "provider": "amazon-bedrock",
+    "model": "us.anthropic.claude-haiku-5-5",
+    "thinking": "high",
+    "extra_args": [],
+    "env": {}
+  },
+  "ergo-1-0": {
+    "provider": "amazon-bedrock",
+    "model": "us.amazon.ergo-1.0",
+    "thinking": "high",
+    "extra_args": [
+      "--extension",
+      "/opt/ergo/pi-ext/ergo_request.ts"
+    ],
+    "env": {},
+    "_note": "pi sends Ergo no effort for --thinking; ergo_request.ts adds reasoning: {effort: high}, the form Bedrock's Converse API validates (it ignores a flat reasoning_effort). Bedrock rejects temperature and topP for Ergo. Caching is Bedrock's implicit caching, which hit in the access check (2026-12-05)."
+  },
+  "sonnet-5-5": {
+    "provider": "amazon-bedrock",
+    "model": "us.anthropic.claude-sonnet-5-5",
+    "thinking": "high",
+    "extra_args": [],
+    "env": {}
+  },
+  "opus-5-5": {
+    "provider": "amazon-bedrock",
+    "model": "us.anthropic.claude-opus-5-5",
+    "thinking": "high",
+    "extra_args": [],
+    "env": {}
+  },
+  "kimi-k3-1": {
+    "provider": "amazon-bedrock",
+    "model": "us.moonshotai.kimi-k3.1",
+    "thinking": "high",
+    "extra_args": [
+      "--extension",
+      "/opt/ergo/pi-ext/kimi_request.ts"
+    ],
+    "env": {},
+    "_note": "Bedrock's 'Kimi K3.1 Pro - Highspeed', the only K3.1 Pro on Bedrock. pi maps --thinking high to reasoning_effort high. kimi_request.ts caps maxTokens at 131072: pi's 1,041,964 makes Bedrock reject any prompt over about 6K tokens. Caching is Bedrock's implicit caching (the model card says Converse takes no explicit cache points for it), which hit in the access check."
+  }
+}

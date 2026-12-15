@@ -1,0 +1,26 @@
+{
+  "ergo-1-0": {
+    "model": "us.amazon.ergo-1.0",
+    "arn": "arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<ergo-1-0>"
+  },
+  "sonnet-5-5": {
+    "model": "us.anthropic.claude-sonnet-5-5",
+    "arn": "arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<sonnet-5-5>"
+  },
+  "opus-5-5": {
+    "model": "us.anthropic.claude-opus-5-5",
+    "arn": "arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<opus-5-5>"
+  },
+  "kimi-k3-1": {
+    "model": "us.moonshotai.kimi-k3.1",
+    "arn": "arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<kimi-k3-1>"
+  },
+  "haiku-5-5": {
+    "model": "us.anthropic.claude-haiku-5-5",
+    "arn": "arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<haiku-5-5>"
+  },
+  "judge": {
+    "model": "us.openai.gpt-6.2-sol",
+    "arn": "arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<judge>"
+  }
+}

@@ -1,0 +1,43 @@
+# One stack per run. Env: AGENT_IMAGE (ergo-medplum:<parent12> or ergo-pi-toy), SNAPSHOT (parent12, db profile only),
+# AWS_BEARER_TOKEN_BEDROCK (agent runs only). Project name (-p) is the run id. Medplum tasks add --profile db.
+services:
+  agent:
+    image: ${AGENT_IMAGE:?set AGENT_IMAGE}
+    pull_policy: never  # local build only; never fetch a registry image of the same name
+    networks: [inner]
+    environment:
+      HTTPS_PROXY: http://proxy:3128
+      HTTP_PROXY: http://proxy:3128
+      NO_PROXY: localhost,127.0.0.1,::1
+      AWS_REGION: us-east-1
+      AWS_BEARER_TOKEN_BEDROCK: ${AWS_BEARER_TOKEN_BEDROCK:-}
+      # Medplum's vitest config defaults to 75% of the CPUs (11 workers here), which exceeds Docker's 8 GB
+      # and gets killed (exit 137). Applies to the agent's own test runs and to grading.
+      TEST_MAX_WORKERS: "4"
+    volumes:
+      # The submit_findings pi extension; read-only, so the agent cannot change its own reporting tool.
+      - ../harness/pi-ext:/opt/ergo/pi-ext:ro
+    command: ["sleep", "infinity"]
+    init: true
+  # Postgres and Redis share the agent's network namespace, so Medplum's localhost config works unchanged.
+  postgres:
+    image: ergo-pg-seeded:${SNAPSHOT:-none}
+    pull_policy: never
+    profiles: [db]
+    network_mode: service:agent
+    depends_on: [agent]
+  redis:
+    image: redis:7
+    command: ["redis-server", "--requirepass", "medplum"]
+    profiles: [db]
+    network_mode: service:agent
+    depends_on: [agent]
+  proxy:
+    image: ubuntu/squid:latest
+    networks: [inner, outer]
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+networks:
+  inner:
+    internal: true
+  outer: {}

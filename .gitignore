@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.DS_Store
+sandbox/build/
+harness/inference_profiles.json
+results/**/events.jsonl.gz
+results/**/requests.jsonl.gz
+.public-export

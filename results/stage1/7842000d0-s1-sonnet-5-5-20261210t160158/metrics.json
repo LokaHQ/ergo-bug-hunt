@@ -1,0 +1,37 @@
+{
+ "tokens": {
+  "input": 278,
+  "output": 62436,
+  "cacheRead": 45384393,
+  "cacheWrite": 529041
+ },
+ "cost_usd": 7.134554,
+ "llm_calls": 138,
+ "turns": 138,
+ "tool_calls": 143,
+ "tool_calls_blocked": 0,
+ "compactions": 0,
+ "retries": 0,
+ "stop_reason": "toolUse",
+ "limit_hit": null,
+ "events": 11143,
+ "unparsed_lines": 0,
+ "submit_valid": 1,
+ "submit_invalid": 0,
+ "submit_reminders": 0,
+ "submitted_at_s": 1109.5,
+ "tool_calls_after_submit": 0,
+ "turns_after_submit": 0,
+ "llm_calls_after_submit": 0,
+ "pi_exit_code": 0,
+ "wall_clock_s": 1109.5,
+ "submission_accepted": true,
+ "findings_count": 4,
+ "changed_files": [],
+ "patch_bytes": 0,
+ "ignored_new_files": [
+  "packages/server/binary/"
+ ],
+ "redactions": {},
+ "ledger_total_usd": 360.210685
+}

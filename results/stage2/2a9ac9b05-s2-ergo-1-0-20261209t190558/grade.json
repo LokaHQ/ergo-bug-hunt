@@ -1,0 +1,20 @@
+{
+ "outcome": "fixed",
+ "target_tests": {
+  "passed": 11
+ },
+ "regressions": 0,
+ "superseded": 0,
+ "dropped_test_changes": 0,
+ "status_counts": {
+  "passed": 7920,
+  "skipped": 56,
+  "failed": 1
+ },
+ "test_seconds": 150.9,
+ "vitest_exit": {
+  "packages/core": 0,
+  "packages/server": 1
+ },
+ "results_version": 2
+}

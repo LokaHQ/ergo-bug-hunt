@@ -1,0 +1,37 @@
+{
+ "tokens": {
+  "input": 40,
+  "output": 11899,
+  "cacheRead": 605061,
+  "cacheWrite": 50690
+ },
+ "cost_usd": 0.336931,
+ "llm_calls": 19,
+ "turns": 19,
+ "tool_calls": 20,
+ "tool_calls_blocked": 0,
+ "compactions": 0,
+ "retries": 0,
+ "stop_reason": "toolUse",
+ "limit_hit": null,
+ "events": 3223,
+ "unparsed_lines": 0,
+ "submit_valid": 1,
+ "submit_invalid": 0,
+ "submit_reminders": 0,
+ "submitted_at_s": 186.4,
+ "tool_calls_after_submit": 0,
+ "turns_after_submit": 0,
+ "llm_calls_after_submit": 0,
+ "pi_exit_code": 0,
+ "wall_clock_s": 186.4,
+ "submission_accepted": true,
+ "resolution_status": "fixed",
+ "changed_files": 5,
+ "patch_bytes": 14515,
+ "ignored_new_files": [
+  "packages/server/tsconfig.tsbuildinfo"
+ ],
+ "redactions": {},
+ "ledger_total_usd": 263.411599
+}

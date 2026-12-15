@@ -1,0 +1,18 @@
+{
+  "_note": "Models the runner, probe and judge may call; ledger.check_can_start refuses any other. Only the experiment owner adds a model here. The other arms stay out until every arm is ready to run (owner's decision, 2026-12-05).",
+  "_access_check_note": "Models approved only for harness/access_check.py (a few capped calls each, no agent run). Only the experiment owner adds a model here too. Owner approved these four on 2026-12-05 (\"Yes, run it\").",
+  "access_check": [
+    "us.amazon.ergo-1.0",
+    "us.anthropic.claude-sonnet-5-5",
+    "us.anthropic.claude-opus-5-5",
+    "us.moonshotai.kimi-k3.1"
+  ],
+  "models": [
+    "us.amazon.ergo-1.0",
+    "us.anthropic.claude-sonnet-5-5",
+    "us.anthropic.claude-opus-5-5",
+    "us.moonshotai.kimi-k3.1",
+    "us.anthropic.claude-haiku-5-5",
+    "us.openai.gpt-6.2-sol"
+  ]
+}

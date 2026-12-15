@@ -1,0 +1,21 @@
+# Bare pi image for the toy task: separates pi and Bedrock problems from Medplum problems.
+FROM node:24-bookworm-slim
+ARG PI_VERSION=1.8.0
+RUN apt-get update && apt-get install -y --no-install-recommends git ripgrep procps ca-certificates curl \
+ && rm -rf /var/lib/apt/lists/*
+# fd for pi's find tool: the pinned release from Dockerfile, which explains why.
+RUN set -eu; \
+    case "$(dpkg --print-architecture)" in \
+      arm64) a=aarch64 s=63ea52cb31586e6d98efa2f06d73d542f16c7d0c4af0f07b579aaf9714cf907a ;; \
+      amd64) a=x86_64  s=7e2d07fa2b8807642aaec67b7e2972a9fbe4db26fcb340a7372392db42b26694 ;; \
+      *) echo "no pinned fd for this architecture" >&2; exit 1 ;; \
+    esac; \
+    f="fd-v10.5.2-$a-unknown-linux-musl"; \
+    curl -fsSL -o /tmp/fd.tgz "https://github.com/sharkdp/fd/releases/download/v10.5.2/$f.tar.gz"; \
+    echo "$s  /tmp/fd.tgz" | sha256sum -c -; \
+    tar -xzf /tmp/fd.tgz -C /usr/local/bin --strip-components=1 "$f/fd"; \
+    rm /tmp/fd.tgz; \
+    fd --version
+RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}" && pi --version
+WORKDIR /workspace
+CMD ["sleep", "infinity"]
